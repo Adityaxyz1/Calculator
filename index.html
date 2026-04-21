@@ -1,52 +1,129 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Calculator using javascript</title>
+    <title>SaaS Calculator Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <div class="container">
-        <div class="calculator">
-          <form>
-            <div class="display">
-                <input type="text"name="display">
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <div class="logo-icon"></div>
+                <h2>CalcSaaS</h2>
             </div>
-            <div>
-                <input type="button" value="AC" onclick="display.value = ''" class="operator">
-                <input type="button" value="DE" onclick="display.value = display.value.toString().slice(0,-1)"class="operator">
-                <input type="button" value="." onclick="display.value += '.'"class="operator">
-                <input type="button" value="/" onclick="display.value += '/'"class="operator">
-            </div>
-            <div>
-                <input type="button" value="7" onclick="display.value += '7'">
-                <input type="button" value="8" onclick="display.value += '8'">
-                <input type="button" value="9" onclick="display.value += '9'">
-                <input type="button" value="*" onclick="display.value += '*'"class="operator">
-            </div>
-            <div>
-                <input type="button" value="4" onclick="display.value += '4'">
-                <input type="button" value="5" onclick="display.value += '5'">
-                <input type="button" value="6" onclick="display.value += '6'">
-                <input type="button" value="-" onclick="display.value += '-'"class="operator">
-            </div>
-            <div>
-                <input type="button" value="1" onclick="display.value += '1'">
-                <input type="button" value="2" onclick="display.value += '2'">
-                <input type="button" value="3" onclick="display.value += '3'">
-                <input type="button" value="+" onclick="display.value += '+'"class="operator">
-            </div>
-            <div>
-                <input type="button" value="00" onclick="display.value += '00'">
-                <input type="button" value="0" onclick="display.value += '0'">
-                <input type="button" value="=" class="equal operator"onclick="display.value = eval(display.value)">
-            </div>
-          </form>  
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item">
+                    <span class="icon">📊</span>
+                    Dashboard
+                </a>
+                <a href="#" class="nav-item active">
+                    <span class="icon">🧮</span>
+                    Calculator
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="icon">📁</span>
+                    Projects
+                </a>
+                <a href="#" class="nav-item">
+                    <span class="icon">⚙️</span>
+                    Settings
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content Wrapper -->
+        <div class="main-wrapper">
+            <!-- Top Navigation -->
+            <header class="topbar">
+                <div class="topbar-search">
+                    <input type="text" placeholder="Search...">
+                </div>
+                <div class="topbar-user">
+                    <span class="notification-icon">🔔</span>
+                    <div class="user-profile">
+                        <img src="https://ui-avatars.com/api/?name=John+Doe&background=random" alt="User Avatar" class="avatar">
+                        <span class="user-name">John Doe</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Main Content Area -->
+            <main class="main-content">
+                <div class="page-header">
+                    <h1>Advanced Calculator</h1>
+                    <p>Perform quick calculations and manage your history.</p>
+                </div>
+
+                <div class="content-grid">
+                    <!-- Calculator Section -->
+                    <div class="card calculator-card">
+                        <div class="calculator">
+                          <form>
+                            <div class="display">
+                                <input type="text" name="display" readonly>
+                            </div>
+                            <div class="keypad">
+                                <input type="button" value="AC" onclick="display.value = ''" class="btn-operator">
+                                <input type="button" value="DE" onclick="display.value = display.value.toString().slice(0,-1)" class="btn-operator">
+                                <input type="button" value="." onclick="display.value += '.'" class="btn-operator">
+                                <input type="button" value="/" onclick="display.value += '/'" class="btn-operator">
+
+                                <input type="button" value="7" onclick="display.value += '7'">
+                                <input type="button" value="8" onclick="display.value += '8'">
+                                <input type="button" value="9" onclick="display.value += '9'">
+                                <input type="button" value="*" onclick="display.value += '*'" class="btn-operator">
+
+                                <input type="button" value="4" onclick="display.value += '4'">
+                                <input type="button" value="5" onclick="display.value += '5'">
+                                <input type="button" value="6" onclick="display.value += '6'">
+                                <input type="button" value="-" onclick="display.value += '-'" class="btn-operator">
+
+                                <input type="button" value="1" onclick="display.value += '1'">
+                                <input type="button" value="2" onclick="display.value += '2'">
+                                <input type="button" value="3" onclick="display.value += '3'">
+                                <input type="button" value="+" onclick="display.value += '+'" class="btn-operator">
+
+                                <input type="button" value="00" onclick="display.value += '00'">
+                                <input type="button" value="0" onclick="display.value += '0'">
+                                <input type="button" value="=" class="equal btn-primary" onclick="display.value = eval(display.value)">
+                            </div>
+                          </form>
+                        </div>
+                    </div>
+
+                    <!-- History Section -->
+                    <div class="card history-card">
+                        <h3>Recent Calculations</h3>
+                        <ul class="history-list">
+                            <li>
+                                <span class="calc-formula">120 * 5</span>
+                                <span class="calc-result">600</span>
+                            </li>
+                            <li>
+                                <span class="calc-formula">1500 / 3</span>
+                                <span class="calc-result">500</span>
+                            </li>
+                            <li>
+                                <span class="calc-formula">45 + 98</span>
+                                <span class="calc-result">143</span>
+                            </li>
+                            <li>
+                                <span class="calc-formula">200 - 45</span>
+                                <span class="calc-result">155</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </main>
         </div>
     </div>
 
-    
 </body>
 </html>
